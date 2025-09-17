@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Special Question 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1, h2, p {
+      color: white;
+      text-shadow: 2px 2px 8px #00000050;
+      margin: 10px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      margin: 15px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: #28a745;
+      color: white;
+      box-shadow: 0 4px 10px #00000055;
+    }
+
+    #no {
+      background: #dc3545;
+      color: white;
+      position: relative;
+    }
+
+    .buttons {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    #warning {
+      margin-top: 20px;
+      font-size: 18px;
+      color: yellow;
+      text-shadow: 1px 1px 4px #000;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: fixed;
+      top: -20px;
+      color: pink;
+      font-size: 18px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Fireworks */
+    .firework {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h1 id="intro"></h1>
+    <div class="buttons">
+      <button class="btn" id="yes" onclick="sayYes()">Yes ✅</button>
+      <button class="btn" id="no" onmouseover="moveNo()">No ❌</button>
+    </div>
+    <p id="warning">⚠️ Viaan does not want this!</p>
+  </div>
+
+  <script>
+    // Intro lines
+    const lines = [
+      "Hey... I’ve got something important to tell you 👀",
+      "It’s been on my mind for a while 🤔",
+      "And today I finally decided…",
+      "So here’s the big question ⬇️"
+    ];
+    let i = 0;
+
+    function typeIntro() {
+      if (i < lines.length) {
+        document.getElementById("intro").innerText = lines[i];
+        i++;
+        setTimeout(typeIntro, 2000);
+      } else {
+        // After intro, show real question
+        setTimeout(() => {
+          document.getElementById("intro").innerText = "Will you be mine Aanya?💖";
+          document.querySelector(".buttons").style.display = "flex";
+        }, 1500);
+      }
+    }
+
+    typeIntro();
+
+    // Move NO button randomly + show warning
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 70);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      document.getElementById("warning").style.display = "block";
+    }
+
+    // YES button → Show epic message with fireworks
+    function sayYes() {
+      document.body.innerHTML = `
+        <div style="text-align:center; color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh;">
+          <h1 style="font-size:45px; text-shadow:2px 2px 10px #000;">🔥 Best decision of your life 🔥</h1>
+          <h2 style="margin-top:10px;">From now on, you’re officially stuck with Viaan 💖</h2>
+          <p style="margin-top:15px; font-size:20px;">Welcome to the VIP club ✨ (no exit button 😎)</p>
+        </div>
+      `;
+
+      // Fireworks effect
+      setInterval(() => {
+        for (let j = 0; j < 20; j++) {
+          const firework = document.createElement("div");
+          firework.classList.add("firework");
+          firework.style.left = window.innerWidth / 2 + "px";
+          firework.style.top = window.innerHeight / 2 + "px";
+          firework.style.setProperty("--x", `${(Math.random() - 0.5) * 500}px`);
+          firework.style.setProperty("--y", `${(Math.random() - 0.5) * 500}px`);
+          firework.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+          document.body.appendChild(firework);
+          setTimeout(() => firework.remove(), 1000);
+        }
+      }, 600);
+    }
+
+    // Falling hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 400);
+  </script>
+</body>
+</html>
